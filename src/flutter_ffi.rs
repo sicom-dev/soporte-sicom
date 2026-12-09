@@ -3082,7 +3082,7 @@ pub mod server_side {
         _class: JClass,
         app_dir: JString,
         home_dir: JString,
-        custom_client_config: JString,
+        _custom_client_config: JString,
     ) {
         log::debug!("startServer from jvm");
         // Started at boot, the service runs without the Flutter side and its `initialize`.
@@ -3096,12 +3096,9 @@ pub mod server_side {
         }
         #[cfg(not(debug_assertions))]
         crate::platform::android_log::initialize();
-        if let Ok(custom_client_config) = env.get_string(&custom_client_config) {
-            if !custom_client_config.is_empty() {
-                let custom_client_config: String = custom_client_config.into();
-                crate::read_custom_client(&custom_client_config);
-            }
-        }
+        // Soporte Sicom: la configuración firmada se carga siempre, también al arrancar con el
+        // teléfono (MainService la pasa vacía); sin ella, se entraría solo con la contraseña.
+        crate::load_custom_client();
         std::thread::spawn(move || start_server(true));
     }
 

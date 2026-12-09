@@ -2533,7 +2533,12 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 const SICOM_CUSTOM_CLIENT: &str = include_str!("../res/custom.txt");
 
 pub fn load_custom_client() {
-    read_custom_client_signed(SICOM_CUSTOM_CLIENT.trim());
+    // Sin la configuración firmada no se arranca: aceptar con un clic, no registrarse, etc.
+    // dependen de ella. Solo puede pasar con un programa mal compilado.
+    if !read_custom_client_signed(SICOM_CUSTOM_CLIENT.trim()) {
+        log::error!("Soporte Sicom: res/custom.txt sin firma válida; el programa no arranca");
+        std::process::exit(1);
+    }
 }
 
 fn read_custom_client_advanced_settings(
@@ -2616,26 +2621,26 @@ pub fn read_custom_client(_config: &str) {
     load_custom_client();
 }
 
-fn read_custom_client_signed(config: &str) {
+fn read_custom_client_signed(config: &str) -> bool {
     let Ok(data) = decode64(config) else {
         log::error!("Failed to decode custom client config");
-        return;
+        return false;
     };
     // Soporte Sicom: nuestra clave de firma del custom.txt, no la del autor.
     const KEY: &str = "YUaU9Q4o7/wknI18W23GS19tvYTC478O9GcxJyTstjM=";
     let Some(pk) = get_rs_pk(KEY) else {
         log::error!("Failed to parse public key of custom client");
-        return;
+        return false;
     };
     let Ok(data) = sign::verify(&data, &pk) else {
         log::error!("Failed to dec custom client config");
-        return;
+        return false;
     };
     let Ok(mut data) =
         serde_json::from_slice::<std::collections::HashMap<String, serde_json::Value>>(&data)
     else {
         log::error!("Failed to parse custom client config");
-        return;
+        return false;
     };
 
     if let Some(app_name) = data.remove("app-name") {
@@ -2688,6 +2693,7 @@ fn read_custom_client_signed(config: &str) {
                 .insert(k, v.to_owned());
         };
     }
+    true
 }
 
 #[inline]
