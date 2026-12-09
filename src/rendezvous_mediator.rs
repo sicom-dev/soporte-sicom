@@ -1113,13 +1113,10 @@ impl RendezvousMediator {
         // (ws), so answer with full ICE and let a direct pair form.
         let webrtc_relay_only =
             ph.force_relay && !WebRTCStream::endpoint_declares_all_ice(&ph.webrtc_sdp_offer);
-        // No enable-webrtc check here: it is LocalConfig, which the UI process writes and never
-        // syncs over IPC, so this (server) process would read the private-server default of "N"
-        // and refuse to answer in exactly the self-hosted deployments the transport is for.
-        // A proxy still rules it out — ICE would bypass it and leak the real IP.
-        let webrtc_viable = !ph.webrtc_sdp_offer.is_empty()
-            && !Config::is_proxy()
-            && (!webrtc_relay_only || WebRTCStream::has_turn_server());
+        // Soporte Sicom: nunca se contesta con WebRTC. Aquí no se miraba enable-webrtc (que
+        // custom.txt fija en N), y contestar pregunta a los STUN de terceros y puede abrir un
+        // camino directo con quien llama, sin pasar por nuestro relay.
+        let webrtc_viable = false;
         let webrtc_sdp_answer = if webrtc_viable {
             self.spawn_webrtc_answerer(
                 &ph,

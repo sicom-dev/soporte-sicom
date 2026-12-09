@@ -3798,11 +3798,12 @@ Widget loadPowered(BuildContext context) {
 }
 
 // Soporte Sicom: nombre visible y enlaces propios (§5.2 y §5.3 del plan).
-// TODO(sesión 7): poner las direcciones definitivas de privacidad y del código fuente.
+// TODO(sesión 7): poner la dirección definitiva de privacidad.
 const kAppDisplayName = 'Soporte Sicom';
 const kSicomWebUrl = 'https://www.gruposicom.com/';
 const kSicomPrivacyUrl = 'https://www.gruposicom.com/';
-const kSicomSourceUrl = 'https://www.gruposicom.com/';
+// El código que se compila, con nuestros cambios (AGPL, §5.3 del plan).
+const kSicomSourceUrl = 'https://github.com/sicom-dev/soporte-sicom';
 
 const _kDefaultLogoAsset = 'assets/logo.png';
 const _kLightLogoAsset = 'assets/logo_light.png';
