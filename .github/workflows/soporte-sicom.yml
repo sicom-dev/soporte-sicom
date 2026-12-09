@@ -1,0 +1,30 @@
+name: Soporte Sicom
+
+# Compila Soporte Sicom (RustDesk con nuestros parches) para Windows, macOS, Linux y Android, SIN firmar.
+# Se lanza a mano: Actions > Soporte Sicom > Run workflow, y se elige la variante:
+#   clientes  -> el equipo del cliente: solo se deja controlar, aceptar con un clic
+#   tecnicos  -> el equipo del técnico: puede conectarse a otros
+# Cada variante es una ejecución. Los resultados quedan como artefactos de la ejecución
+# (soportesicom-<variante>-<plataforma>); no se publica nada ni se sube a ningún otro sitio.
+
+on:
+  workflow_dispatch:
+    inputs:
+      variante:
+        description: "Variante (el custom.txt firmado que va dentro del programa)"
+        type: choice
+        required: true
+        options:
+          - clientes
+          - tecnicos
+
+permissions:
+  contents: read
+
+jobs:
+  compilar:
+    uses: ./.github/workflows/flutter-build.yml
+    # Solo hay secretos nuestros (clave de firma del APK de Android, opcional).
+    secrets: inherit
+    with:
+      variante: ${{ inputs.variante }}

@@ -1,0 +1,33 @@
+{
+  "app-name": "SoporteSicom",
+  "disable-account": "Y",
+  "disable-ab": "Y",
+  "default-settings": {
+    "approve-mode": "click",
+    "verification-method": "use-temporary-password"
+  },
+  "override-settings": {
+    "custom-rendezvous-server": "soporte.sicom.me",
+    "relay-server": "soporte.sicom.me",
+    "key": "wSrND6hUGpXXt5uiloCIXFx39XYUpn0Dt1SF+UnszJY=",
+    "api-server": "",
+    "allow-logon-screen-password": "N",
+    "allow-hide-cm": "N",
+    "enable-lan-discovery": "N",
+    "direct-server": "N",
+    "enable-udp-punch": "N",
+    "enable-ipv6-punch": "N",
+    "enable-webrtc": "N",
+    "allow-websocket": "N",
+    "allow-insecure-tls-fallback": "N",
+    "allow-remote-config-modification": "N",
+    "enable-check-update": "N",
+    "allow-auto-update": "N",
+    "allow-deep-link-password": "N",
+    "allow-deep-link-server-settings": "N",
+    "register-device": "N",
+    "hide-server-settings": "Y",
+    "hide-network-settings": "Y",
+    "hide-websocket-settings": "Y"
+  }
+}
