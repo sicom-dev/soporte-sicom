@@ -1188,6 +1188,10 @@ fn process_software_update_check_response(bytes: Bytes) -> ResultType<()> {
 pub async fn do_check_software_update() -> hbb_common::ResultType<()> {
     let (request, url) =
         hbb_common::version_check_request(hbb_common::VER_TYPE_RUSTDESK_CLIENT.to_string());
+    // Soporte Sicom: sin comprobación de versión (la URL está vacía en hbb_common).
+    if url.is_empty() {
+        return Ok(());
+    }
     let proxy_conf = Config::get_socks();
     let tls_url = get_url_for_tls(&url, &proxy_conf);
     let tls_type = get_cached_tls_type(tls_url);
@@ -1317,7 +1321,8 @@ fn get_api_server_(api: String, custom: String) -> String {
             return format!("http://{}", s);
         }
     }
-    "https://admin.rustdesk.com".to_owned()
+    // Soporte Sicom: nunca la API de pago del autor (§5.2 del plan).
+    "".to_owned()
 }
 
 #[inline]
