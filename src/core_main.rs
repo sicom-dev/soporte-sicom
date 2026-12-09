@@ -498,7 +498,9 @@ pub fn core_main() -> Option<CoreMainAction> {
             }
             return None;
         } else if args[0] == "--config" {
-            if args.len() == 2 && !args[0].contains("host=") {
+            // Soporte Sicom: --config no cambia el servidor (§5.1 del plan).
+            println!("Settings are disabled!");
+            if false && args.len() == 2 && !args[0].contains("host=") {
                 if crate::platform::is_installed() && is_root() {
                     // encrypted string used in renaming exe.
                     let name = if args[1].ends_with(".exe") {

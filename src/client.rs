@@ -2917,6 +2917,8 @@ impl LoginConfigHandler {
         conn_token: Option<String>,
         login_method: &str,
     ) {
+        // Soporte Sicom: solo nuestro servidor; se ignora «id@servidor» (también «@public»).
+        let id = id.split('@').next().unwrap_or_default().to_owned();
         let mut id = id;
         if id.contains("@") {
             let mut v = id.split("@");
