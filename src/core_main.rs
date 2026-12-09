@@ -400,7 +400,7 @@ pub fn core_main() -> Option<CoreMainAction> {
                 hbb_common::allow_err!(crate::platform::check_autostart_config());
                 std::process::Command::new("pkill")
                     .arg("-f")
-                    .arg(&format!("{} --tray", crate::get_app_name().to_lowercase()))
+                    .arg("rustdesk --tray") // Soporte Sicom: el binario de Linux se sigue llamando así
                     .status()
                     .ok();
                 hbb_common::allow_err!(crate::run_me(vec!["--tray"]));

@@ -1,5 +1,5 @@
 [Desktop Entry]
-Name=RustDesk
+Name=Soporte Sicom
 GenericName=Remote Desktop
 Comment=Remote Desktop
 Exec=rustdesk %u

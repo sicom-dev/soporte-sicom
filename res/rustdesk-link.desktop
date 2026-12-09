@@ -1,7 +1,7 @@
 [Desktop Entry]
-Name=RustDesk
+Name=Soporte Sicom
 NoDisplay=true
-MimeType=x-scheme-handler/rustdesk;
+MimeType=x-scheme-handler/soportesicom;
 TryExec=rustdesk
 Exec=rustdesk %u
 Icon=rustdesk

@@ -2678,7 +2678,7 @@ class _AboutState extends State<_About> {
                     style: linkStyle,
                   ).marginSymmetric(vertical: 4.0)),
               Container(
-                decoration: const BoxDecoration(color: Color(0xFF2c8cff)),
+                decoration: const BoxDecoration(color: Colors.black), // Soporte Sicom
                 padding:
                     const EdgeInsets.symmetric(vertical: 24, horizontal: 8),
                 child: SelectionArea(
@@ -2688,6 +2688,13 @@ class _AboutState extends State<_About> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          // Soporte Sicom: quién lo reparte y de dónde viene (AGPL-3.0).
+                          Text(
+                            '$kAppDisplayName, de Grupo Sicom. Basado en RustDesk (AGPL-3.0).\n'
+                            'Código fuente: $kSicomSourceUrl',
+                            style: const TextStyle(
+                                color: Color(0xFF20C6E9), fontWeight: FontWeight.w700),
+                          ).marginOnly(bottom: 8),
                           Text(
                             'Copyright © ${DateTime.now().toString().substring(0, 4)} Purslane Tech Pte. Ltd.\n$license',
                             style: const TextStyle(color: Colors.white),

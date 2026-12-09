@@ -1096,6 +1096,13 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
                   child: Text(_myId),
                 ),
                 leading: Icon(Icons.perm_identity)),
+            // Soporte Sicom: de dónde viene (AGPL-3.0).
+            SettingsTile(
+              title: Text('Basado en RustDesk (AGPL-3.0)'),
+              value: Text('Código fuente'),
+              onPressed: (context) => launchUrlString(kSicomSourceUrl),
+              leading: Icon(Icons.code),
+            ),
             SettingsTile(
               title: Text(translate("Privacy Statement")),
               onPressed: (context) =>
@@ -1210,6 +1217,7 @@ void showAbout(OverlayDialogManager dialogManager) {
       title: Text(translate('About RustDesk')),
       content: Wrap(direction: Axis.vertical, spacing: 12, children: [
         Text('Version: $version'),
+        Text('Basado en RustDesk (AGPL-3.0)'), // Soporte Sicom
         InkWell(
             onTap: () async {
               const url = kSicomWebUrl;

@@ -1230,11 +1230,16 @@ fn set_x11_env(desktop: &Desktop) {
     }
 }
 
+// Soporte Sicom: nombre del paquete, el binario, el servicio y el .desktop en Linux. Se
+// quedan como en RustDesk para no tocar el empaquetado; el nombre interno de la app
+// («SoporteSicom») sigue dando nombre a la carpeta de configuración.
+const LINUX_BIN_NAME: &str = "rustdesk";
+
 #[inline]
 fn stop_rustdesk_servers() {
     let _ = run_cmds(&format!(
         r##"ps -ef | grep -E '{} +--server' | awk '{{print $2}}' | xargs -r kill -9"##,
-        crate::get_app_name().to_lowercase(),
+        LINUX_BIN_NAME,
     ));
 }
 
@@ -2628,7 +2633,7 @@ mod desktop {
         }
 
         fn get_display_xauth_xwayland(&mut self) {
-            let tray = format!("{} +--tray", crate::get_app_name().to_lowercase());
+            let tray = format!("{} +--tray", LINUX_BIN_NAME);
             for _ in 1..=10 {
                 let display_proc = vec![
                     XDG_DESKTOP_PORTAL,
@@ -2835,7 +2840,7 @@ mod desktop {
 
         fn get_xauth_x11(&mut self) {
             // try by direct access to window manager process by name
-            let tray = format!("{} +--tray", crate::get_app_name().to_lowercase());
+            let tray = format!("{} +--tray", LINUX_BIN_NAME);
             for _ in 1..=10 {
                 let display_proc = vec![
                     XWAYLAND,
@@ -3333,7 +3338,7 @@ pub fn uninstall_service(show_new_window: bool, _: bool) -> bool {
     }
     log::info!("Uninstalling service...");
     let cp = switch_service(true);
-    let app_name = crate::get_app_name().to_lowercase();
+    let app_name = LINUX_BIN_NAME;
     // systemctl kill rustdesk --tray, execute cp first
     if !run_cmds_privileged(&format!(
         "{cp} systemctl disable {app_name}; systemctl stop {app_name};"
@@ -3355,7 +3360,7 @@ pub fn install_service() -> bool {
     }
     log::info!("Installing service...");
     let cp = switch_service(false);
-    let app_name = crate::get_app_name().to_lowercase();
+    let app_name = LINUX_BIN_NAME;
     if !run_cmds_privileged(&format!(
         "{cp} systemctl enable {app_name}; systemctl start {app_name};"
     )) {
@@ -3366,7 +3371,7 @@ pub fn install_service() -> bool {
 
 fn check_if_stop_service() {
     if Config::get_option("stop-service".into()) == "Y" {
-        let app_name = crate::get_app_name().to_lowercase();
+        let app_name = LINUX_BIN_NAME;
         allow_err!(run_cmds(&format!(
             "systemctl disable {app_name}; systemctl stop {app_name}"
         )));
@@ -3383,7 +3388,7 @@ pub fn check_autostart_config() -> ResultType<()> {
             return Ok(());
         }
     };
-    let app_name = crate::get_app_name().to_lowercase();
+    let app_name = LINUX_BIN_NAME;
     let path = format!("{home}/.config/autostart");
     let file = format!("{path}/{app_name}.desktop");
     // https://github.com/rustdesk/rustdesk/issues/4863
@@ -3477,7 +3482,7 @@ fn get_shortcuts_inhibitor_app_id() -> String {
             }
         }
     } else {
-        format!("{}.desktop", crate::get_app_name().to_lowercase())
+        format!("{}.desktop", LINUX_BIN_NAME)
     }
 }
 

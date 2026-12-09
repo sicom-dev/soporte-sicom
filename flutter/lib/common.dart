@@ -249,16 +249,19 @@ class MyTheme {
   MyTheme._();
 
   static const Color grayBg = Color(0xFFEFEFF2);
-  static const Color accent = Color(0xFF0071FF);
-  static const Color accent50 = Color(0x770071FF);
-  static const Color accent80 = Color(0xAA0071FF);
+  // Soporte Sicom: azul SICOM. El #20C6E9 puro no llega al contraste con texto blanco
+  // encima (botones), así que el acento es su variante oscura, la que pide la guía
+  // de marca para texto e iconos sobre blanco. El #20C6E9 va en el icono y el logo.
+  static const Color accent = Color(0xFF0C93B0);
+  static const Color accent50 = Color(0x770C93B0);
+  static const Color accent80 = Color(0xAA0C93B0);
   static const Color canvasColor = Color(0xFF212121);
   static const Color border = Color(0xFFCCCCCC);
-  static const Color idColor = Color(0xFF00B6F0);
+  static const Color idColor = Color(0xFF0C93B0); // Soporte Sicom
   static const Color darkGray = Color.fromARGB(255, 148, 148, 148);
   static const Color cmIdColor = Color(0xFF21790B);
   static const Color dark = Colors.black87;
-  static const Color button = Color(0xFF2C8CFF);
+  static const Color button = Color(0xFF0C93B0); // Soporte Sicom
   static const Color hoverBorder = Color(0xFF999999);
 
   // ListTile
@@ -3061,7 +3064,7 @@ int versionCmp(String v1, String v2) {
 }
 
 String getWindowName({WindowType? overrideType}) {
-  final name = bind.mainGetAppNameSync();
+  final name = kAppDisplayName; // Soporte Sicom
   switch (overrideType ?? kWindowType) {
     case WindowType.Main:
       return name;

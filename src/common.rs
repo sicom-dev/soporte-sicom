@@ -1240,6 +1240,13 @@ pub fn get_app_name() -> String {
     hbb_common::config::APP_NAME.read().unwrap().clone()
 }
 
+// Soporte Sicom: el nombre que se ve. `get_app_name()` es el interno («SoporteSicom»),
+// que da nombre a ficheros, servicios y procesos y no puede llevar espacios.
+#[inline]
+pub fn get_app_display_name() -> String {
+    "Soporte Sicom".to_owned()
+}
+
 #[inline]
 pub fn is_rustdesk() -> bool {
     hbb_common::config::APP_NAME.read().unwrap().eq("RustDesk")
