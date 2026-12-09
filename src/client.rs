@@ -436,34 +436,10 @@ impl Client {
         if config::is_incoming_only() && !is_switch_sides_back(conn_type, &interface).await {
             bail!("Incoming only mode");
         }
-        // to-do: remember the port for each peer, so that we can retry easier
-        if hbb_common::is_ip_str(peer) {
-            return Ok((
-                (
-                    connect_tcp_local(check_port(peer, RELAY_PORT + 1), None, CONNECT_TIMEOUT)
-                        .await?,
-                    true,
-                    None,
-                    None,
-                    "TCP",
-                ),
-                (0, "".to_owned()),
-                false,
-            ));
-        }
-        // Allow connect to {domain}:{port}
-        if hbb_common::is_domain_port_str(peer) {
-            return Ok((
-                (
-                    connect_tcp_local(peer, None, CONNECT_TIMEOUT).await?,
-                    true,
-                    None,
-                    None,
-                    "TCP",
-                ),
-                (0, "".to_owned()),
-                false,
-            ));
+        // Soporte Sicom: nunca directo a una IP ni a dominio:puerto. Eso se salta nuestro servidor
+        // y el cifrado: la sesión iría en claro, sin aviso (§5.7 y §10 del plan).
+        if crate::common::is_direct_ip_access(peer) {
+            bail!("Soporte Sicom: refusing a direct connection (only by ID, through our server)");
         }
 
         let other_server = interface.get_lch().read().unwrap().other_server.clone();
