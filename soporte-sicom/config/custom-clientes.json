@@ -28,6 +28,11 @@
     "hide-server-settings": "Y",
     "hide-network-settings": "Y",
     "hide-websocket-settings": "Y",
-    "disable-change-permanent-password": "Y"
-  }
+    "disable-change-permanent-password": "Y",
+    "allow-only-conn-window-open": "Y",
+    "enable-camera": "N",
+    "enable-tunnel": "N",
+    "enable-terminal": "N"
+  },
+  "disable-tcp-listen": "Y"
 }
