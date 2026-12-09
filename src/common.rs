@@ -2515,26 +2515,13 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
     ThrottledInterval::new(i)
 }
 
+// Soporte Sicom: la configuración firmada va dentro del programa (`res/custom.txt`, al
+// compilar), en todas las plataformas. Se ignora cualquier custom.txt de fuera y cualquier
+// configuración que llegue de Flutter o de Android (§5.1 del plan).
+const SICOM_CUSTOM_CLIENT: &str = include_str!("../res/custom.txt");
+
 pub fn load_custom_client() {
-    #[cfg(debug_assertions)]
-    if let Ok(data) = std::fs::read_to_string("./custom.txt") {
-        read_custom_client(data.trim());
-        return;
-    }
-    let Some(path) = std::env::current_exe().map_or(None, |x| x.parent().map(|x| x.to_path_buf()))
-    else {
-        return;
-    };
-    #[cfg(target_os = "macos")]
-    let path = path.join("../Resources");
-    let path = path.join("custom.txt");
-    if path.is_file() {
-        let Ok(data) = std::fs::read_to_string(&path) else {
-            log::error!("Failed to read custom client config");
-            return;
-        };
-        read_custom_client(&data.trim());
-    }
+    read_custom_client_signed(SICOM_CUSTOM_CLIENT.trim());
 }
 
 fn read_custom_client_advanced_settings(
@@ -2613,12 +2600,17 @@ pub fn get_dst_align_rgba() -> usize {
     1
 }
 
-pub fn read_custom_client(config: &str) {
+pub fn read_custom_client(_config: &str) {
+    load_custom_client();
+}
+
+fn read_custom_client_signed(config: &str) {
     let Ok(data) = decode64(config) else {
         log::error!("Failed to decode custom client config");
         return;
     };
-    const KEY: &str = "5Qbwsde3unUcJBtrx9ZkvUmwFNoExHzpryHuPUdqlWM=";
+    // Soporte Sicom: nuestra clave de firma del custom.txt, no la del autor.
+    const KEY: &str = "YUaU9Q4o7/wknI18W23GS19tvYTC478O9GcxJyTstjM=";
     let Some(pk) = get_rs_pk(KEY) else {
         log::error!("Failed to parse public key of custom client");
         return;
