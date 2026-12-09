@@ -70,7 +70,8 @@ env:
   VERSION: "1.5.5"
   NDK_VERSION: "r28c"
   # Firma de Android con una clave nuestra (secretos del repositorio, opcional; sin ella, firma de depuración).
-  ANDROID_SIGNING_KEY: "${{ secrets.ANDROID_SIGNING_KEY }}"
+  # Solo si hay clave (true/false); la clave la recibe únicamente el paso de firmar.
+  ANDROID_SIGNING_KEY_SET: "${{ secrets.ANDROID_SIGNING_KEY != '' }}"
   UPLOAD_ARTIFACT: "${{ inputs.upload-artifact }}"
 
 # Builds that publish (upload-artifact: nightly and tags) neither restore nor save a cache: the
@@ -852,7 +853,7 @@ jobs:
 
       - uses: r0adkll/sign-android-release@349ebdef58775b1e0d8099458af0816dc79b6407 # v1
         name: Sign app APK
-        if: env.ANDROID_SIGNING_KEY != null
+        if: env.ANDROID_SIGNING_KEY_SET == 'true'
         id: sign-rustdesk
         with:
           releaseDirectory: ./signed-apk
@@ -1026,7 +1027,7 @@ jobs:
 
       - uses: r0adkll/sign-android-release@349ebdef58775b1e0d8099458af0816dc79b6407 # v1
         name: Sign app APK
-        if: env.ANDROID_SIGNING_KEY != null
+        if: env.ANDROID_SIGNING_KEY_SET == 'true'
         id: sign-rustdesk
         with:
           releaseDirectory: ./signed-apk
