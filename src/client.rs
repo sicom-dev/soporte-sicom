@@ -1695,8 +1695,8 @@ impl Client {
                 // non-secure path with is_secured() false: bailing would only move the session to
                 // a relay that fails the same check and then runs in plaintext.
                 // send an empty message out in case server is setting up secure and waiting for first message
-                conn.send(&Message::new()).await?;
-                return Ok(option_pk);
+                // Soporte Sicom: nunca sin cifrar (§5.7 del plan).
+                bail!("Soporte Sicom: refusing an unsecured connection (no trusted peer identity)");
             }
         };
         match timeout(READ_TIMEOUT, conn.next()).await? {
@@ -1752,31 +1752,29 @@ impl Client {
                                     bail!("WebRTC handshake id mismatch (possible MITM)");
                                 }
                                 log::error!("Handshake failed: sign failure");
-                                conn.send(&Message::new()).await?;
+                                bail!("Soporte Sicom: refusing an unsecured connection (sign failure)");
                             }
                         } else {
                             if is_webrtc {
                                 bail!("WebRTC peer identity could not be verified (refusing unbound channel)");
                             }
                             // fall back to non-secure connection in case pk mismatch
-                            log::info!("pk mismatch, fall back to non-secure");
-                            let mut msg_out = Message::new();
-                            msg_out.set_public_key(PublicKey::new());
-                            conn.send(&msg_out).await?;
+                            log::info!("pk mismatch");
+                            bail!("Soporte Sicom: refusing an unsecured connection (pk mismatch)");
                         }
                     } else {
                         if is_webrtc {
                             bail!("WebRTC handshake received an unexpected message type");
                         }
                         log::error!("Handshake failed: invalid message type");
-                        conn.send(&Message::new()).await?;
+                        bail!("Soporte Sicom: refusing an unsecured connection (invalid message type)");
                     }
                 } else {
                     if is_webrtc {
                         bail!("WebRTC handshake received a malformed message");
                     }
                     log::error!("Handshake failed: invalid message format");
-                    conn.send(&Message::new()).await?;
+                    bail!("Soporte Sicom: refusing an unsecured connection (invalid message format)");
                 }
             }
             None => {
