@@ -822,7 +822,8 @@ class _PrivilegeBoardState extends State<_PrivilegeBoard> {
                         canModify: canModifyPermission,
                       ),
                       // only windows support block input
-                      if (isWindows)
+                      // Soporte Sicom: la versión de clientes no ofrece bloquear la entrada.
+                      if (isWindows && !bind.isIncomingOnly())
                         buildPermissionIcon(
                           client.blockInput,
                           Icons.block,
@@ -838,7 +839,9 @@ class _PrivilegeBoardState extends State<_PrivilegeBoard> {
                           translate('Enable blocking user input'),
                           canModify: canModifyPermission,
                         ),
-                      if (bind.mainSupportedPrivacyModeImpls() != '[]')
+                      // Soporte Sicom: la versión de clientes no ofrece el modo privacidad.
+                      if (bind.mainSupportedPrivacyModeImpls() != '[]' &&
+                          !bind.isIncomingOnly())
                         buildPermissionIcon(
                           client.privacyMode,
                           Icons.visibility_off,

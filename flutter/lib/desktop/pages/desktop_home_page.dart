@@ -471,12 +471,15 @@ class _DesktopHomePageState extends State<DesktopHomePage>
 
     if (isWindows && !bind.isDisableInstallation()) {
       if (!bind.mainIsInstalled()) {
-        return buildInstallCard(
-            "", bind.isOutgoingOnly() ? "" : "install_tip", "Install",
-            () async {
-          await rustDeskWinManager.closeAllSubWindows();
-          bind.mainGotoInstall();
-        });
+        // Soporte Sicom: la versión de clientes (conn-type=incoming) no invita a instalar.
+        if (!bind.isIncomingOnly()) {
+          return buildInstallCard(
+              "", bind.isOutgoingOnly() ? "" : "install_tip", "Install",
+              () async {
+            await rustDeskWinManager.closeAllSubWindows();
+            bind.mainGotoInstall();
+          });
+        }
       } else if (bind.mainIsInstalledLowerVersion()) {
         return buildInstallCard(
             "Status", "Your installation is lower version.", "Click to upgrade",
@@ -566,7 +569,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
             help: 'Help',
             link: 'https://rustdesk.com/docs/en/client/linux/#login-screen'));
       }
-      if (LinuxCards.isNotEmpty) {
+      // Soporte Sicom: la versión de clientes no enseña avisos de Wayland (ni «Habilitar»).
+      if (LinuxCards.isNotEmpty && !bind.isIncomingOnly()) {
         return Column(
           children: LinuxCards,
         );
