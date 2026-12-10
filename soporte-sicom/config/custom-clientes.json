@@ -32,7 +32,9 @@
     "allow-only-conn-window-open": "Y",
     "enable-camera": "N",
     "enable-tunnel": "N",
-    "enable-terminal": "N"
+    "enable-terminal": "N",
+    "enable-block-input": "N",
+    "enable-privacy-mode": "N"
   },
   "disable-tcp-listen": "Y"
 }
