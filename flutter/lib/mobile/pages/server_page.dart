@@ -353,7 +353,7 @@ class ScamWarningDialogState extends State<ScamWarningDialog> {
                 ),
                 SizedBox(height: 18),
                 Text(
-                  translate("scam_title"),
+                  translate("scam_title_sicom"),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.white,
@@ -363,7 +363,7 @@ class ScamWarningDialogState extends State<ScamWarningDialog> {
                 ),
                 SizedBox(height: 18),
                 Text(
-                  "${translate("scam_text1")}\n\n${translate("scam_text2")}\n",
+                  "${translate("scam_text1_sicom")}\n\n${translate("scam_text2_sicom")}\n",
                   style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
