@@ -103,7 +103,9 @@ android {
         minSdkVersion 22
         targetSdkVersion 36
         versionCode flutterVersionCode.toInteger()
-        versionName flutterVersionName
+        // Soporte Sicom: el nombre de versión lleva el número de compilación (SICOM_VERSION, p. ej. 1.5.5.12);
+        // el versionCode sale de flutter.versionCode (pubspec.yaml, que fija fijar-version.py).
+        versionName System.getenv("SICOM_VERSION") ?: flutterVersionName
     }
 
     signingConfigs {

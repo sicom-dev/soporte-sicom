@@ -59,6 +59,13 @@ def system2(cmd):
 
 
 def get_version():
+    # Soporte Sicom: cada compilación lleva su propio número (1.5.5.N), que escribe
+    # soporte-sicom/scripts/fijar-version.py; así apt, dnf y los instaladores reinstalan encima.
+    own = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                       "soporte-sicom", "version-compilacion.txt")
+    if os.path.isfile(own):
+        with open(own, encoding="utf-8") as fh:
+            return fh.read().strip()
     with open("Cargo.toml", encoding="utf-8") as fh:
         for line in fh:
             if line.startswith("version"):
