@@ -23,8 +23,17 @@ use std::{
 
 type Message = RendezvousMessage;
 
+// Soporte Sicom: el descubrimiento en la red local (broadcast UDP, puerto 21119) está desactivado.
+// Todo el tráfico va por nuestro servidor (soporte.sicom.me); con esto el equipo no escucha en el 21119/UDP,
+// no contesta a quien pregunte en su red con su ID, su nombre de equipo ni su usuario, y no lanza consultas.
+const LAN_DISCOVERY: bool = false;
+
 #[cfg(not(target_os = "ios"))]
 pub(super) fn start_listening() -> ResultType<()> {
+    if !LAN_DISCOVERY {
+        log::info!("lan discovery disabled");
+        return Ok(());
+    }
     let addr = SocketAddr::from(([0, 0, 0, 0], get_broadcast_port()));
     let socket = std::net::UdpSocket::bind(addr)?;
     socket.set_read_timeout(Some(std::time::Duration::from_millis(1000)))?;
@@ -75,6 +84,9 @@ pub(super) fn start_listening() -> ResultType<()> {
 
 #[tokio::main(flavor = "current_thread")]
 pub async fn discover() -> ResultType<()> {
+    if !LAN_DISCOVERY {
+        return Ok(());
+    }
     let sockets = send_query()?;
     let rx = spawn_wait_responses(sockets);
     handle_received_peers(rx).await?;
