@@ -324,9 +324,12 @@ jobs:
         shell: bash
         run: |
           sed -i '/dpiAware/d' res/manifest.xml
+          # El programa se llama como su nombre interno (SoporteSicom.exe): así se descomprime en
+          # %LOCALAPPDATA%\soportesicom y no en la carpeta del RustDesk oficial (%LOCALAPPDATA%\rustdesk).
+          mv ./rustdesk/rustdesk.exe ./rustdesk/SoporteSicom.exe
           pushd ./libs/portable
           pip3 install -r requirements.txt
-          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/rustdesk.exe
+          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/SoporteSicom.exe
           popd
           mkdir -p ./SignOutput
           mv ./target/release/rustdesk-portable-packer.exe ./SignOutput/SoporteSicom-${{ env.VARIANTE }}-${{ env.VERSION }}-windows-${{ matrix.job.arch }}.exe
@@ -342,11 +345,11 @@ jobs:
 
       - name: Build msi
         # preprocess.py busca <app-name>.exe dentro de la carpeta y el programa se instala con ese
-        # nombre: se prepara una copia con rustdesk.exe renombrado a SoporteSicom.exe.
+        # nombre: el paso del .exe ya dejó rustdesk.exe renombrado a SoporteSicom.exe.
         if: env.UPLOAD_ARTIFACT == 'true'
         run: |
           cp -r ./rustdesk ./soportesicom-msi
-          mv ./soportesicom-msi/rustdesk.exe ./soportesicom-msi/SoporteSicom.exe
+          if (!(Test-Path ./soportesicom-msi/SoporteSicom.exe)) { throw 'falta SoporteSicom.exe en la carpeta del MSI' }
           pushd ./res/msi
           python preprocess.py --arp -d ../../soportesicom-msi --app-name SoporteSicom --manufacturer "Grupo Sicom" --version "${{ env.VERSION }}"
           nuget restore msi.sln
